@@ -18,13 +18,13 @@ public class TurnManager : MonoBehaviour
         
     }
 
-    private void AttackPlayer()
+    private void EnemyAttack()
     {
 
         ChangeTurns();
     }
 
-    private void Move()
+    private void EnemyMove()
     {
 
         ChangeTurns();
@@ -42,18 +42,20 @@ public class TurnManager : MonoBehaviour
 
     private IEnumerator EnemysTurn()
     {
-        yield return new WaitForSeconds(3);
+        yield return new WaitForSeconds(2);
 
         int randomChance = 0;
         randomChance = Random.Range(1, 3);
 
         if (randomChance == 1)
         {
-            Move();
+            //enemyMovement.Move();
+            EnemyMove();
         }
         else
         {
-            AttackPlayer();
+            //enemyMovement.Attack();
+            EnemyAttack();
         }
     }
 }

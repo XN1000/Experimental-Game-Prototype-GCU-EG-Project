@@ -673,7 +673,7 @@ GameObject:
   - component: {fileID: 823361659}
   m_Layer: 0
   m_Name: GameManager
-  m_TagString: Untagged
+  m_TagString: GameController
   m_Icon: {fileID: 2800000, guid: b1b079d053c3d0c41952dadf32a89ffd, type: 3}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -705,7 +705,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f04164a18532f054c81f5c69050ccc76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TurnManager
-  thePlayer: {fileID: 0}
   isPlayersTurn: 1
 --- !u!1 &1322409683
 GameObject:
@@ -891,6 +890,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1414100366}
   - component: {fileID: 1414100365}
+  - component: {fileID: 1414100367}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: Enemy
@@ -973,6 +973,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1414100367
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1414100364}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d999a0018ddb61d4a93bffd5d429c308, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyMovement
+  movementSpeed: 7.5
+  movementLength: 1
+  pointOfMovement: {fileID: 1930206325}
 --- !u!1 &1588344598
 GameObject:
   m_ObjectHideFlags: 0
@@ -1251,6 +1266,37 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!1 &1930206324
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1930206325}
+  m_Layer: 0
+  m_Name: enemy movement point
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1930206325
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1930206324}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 2, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2102515903
 GameObject:
   m_ObjectHideFlags: 0
@@ -1261,7 +1307,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2102515904}
   m_Layer: 0
-  m_Name: movement point
+  m_Name: player movement point
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1288,6 +1334,7 @@ SceneRoots:
   m_Roots:
   - {fileID: 463958006}
   - {fileID: 1414100366}
+  - {fileID: 1930206325}
   - {fileID: 1322409685}
   - {fileID: 2102515904}
   - {fileID: 101440245}
