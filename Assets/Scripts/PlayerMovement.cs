@@ -10,10 +10,16 @@ public class PlayerMovement : MonoBehaviour
     
     public Transform pointOfMovement;
 
+    private TurnManager turnManager;
+
+    private EnemyMovement enemyMovement;
+
 
     void Start()
     {
         pointOfMovement.parent = null;
+        turnManager = GameObject.FindGameObjectWithTag("GameController").GetComponent<TurnManager>();
+        enemyMovement = GameObject.FindGameObjectWithTag("Enemy").GetComponent<EnemyMovement>();
     }
 
     void Update()
@@ -23,6 +29,27 @@ public class PlayerMovement : MonoBehaviour
         if (hasHitWall)
         {
             return;
+        }
+    }
+
+    void Movement()
+    {
+        transform.position = Vector3.MoveTowards(transform.position, pointOfMovement.position, movementSpeed * Time.deltaTime);
+
+        if (Vector3.Distance(transform.position, pointOfMovement.position) <= movementLength)
+        {
+            if (Mathf.Abs(Input.GetAxisRaw("Horizontal")) == 1f && turnManager.isPlayersTurn)
+            {
+                pointOfMovement.position += new Vector3(Input.GetAxisRaw("Horizontal"), 0f, 0f);
+                turnManager.ChangeTurns();
+            }
+            else if (Mathf.Abs(Input.GetAxisRaw("Vertical")) == 1f)
+
+            if (Mathf.Abs(Input.GetAxisRaw("Vertical")) == 1f && turnManager.isPlayersTurn)
+            {
+                pointOfMovement.position += new Vector3(0f, Input.GetAxisRaw("Vertical"), 0f);
+                turnManager.ChangeTurns();
+            }
         }
     }
 
@@ -39,25 +66,6 @@ public class PlayerMovement : MonoBehaviour
         if (other.tag == "Wall")
         {
             hasHitWall = false;
-        }
-    }
-
-    void Movement()
-    {
-        transform.position = Vector3.MoveTowards(transform.position, pointOfMovement.position, movementSpeed * Time.deltaTime);
-
-        if (Vector3.Distance(transform.position, pointOfMovement.position) <= movementLength)
-        {
-            if (Mathf.Abs(Input.GetAxisRaw("Horizontal")) == 1f)
-            {
-                pointOfMovement.position += new Vector3(Input.GetAxisRaw("Horizontal"), 0f, 0f);
-            }
-            else if (Mathf.Abs(Input.GetAxisRaw("Vertical")) == 1f)
-
-            if (Mathf.Abs(Input.GetAxisRaw("Vertical")) == 1f)
-            {
-                pointOfMovement.position += new Vector3(0f, Input.GetAxisRaw("Vertical"), 0f);
-            }
         }
     }
 }
