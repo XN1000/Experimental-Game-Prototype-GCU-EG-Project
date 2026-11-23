@@ -6,9 +6,19 @@ public class PlayerMovement : MonoBehaviour
 
     [SerializeField] private float movementLength = 1f;
 
+    [SerializeField] private float bulletSpeed = 75f;
+
     [SerializeField] private bool hasHitWall = false;
     
     public Transform pointOfMovement;
+
+    public Transform bulletPoint;
+
+    private Vector2 mousePosition;
+
+    public GameObject bulletObj;
+
+    public Camera mainCam;
 
     private TurnManager turnManager;
 
@@ -25,6 +35,8 @@ public class PlayerMovement : MonoBehaviour
     void Update()
     {
         Movement();
+
+        Shooting();
 
         if (hasHitWall)
         {
@@ -50,6 +62,23 @@ public class PlayerMovement : MonoBehaviour
                 pointOfMovement.position += new Vector3(0f, Input.GetAxisRaw("Vertical"), 0f);
                 turnManager.ChangeTurns();
             }
+        }
+
+        mousePosition = mainCam.ScreenToWorldPoint(Input.mousePosition);
+        Rigidbody2D playerRB = GetComponent<Rigidbody2D>();
+        Vector2 aimDirection = mousePosition -playerRB.position;
+        float angle = Mathf.Atan2(aimDirection.y, aimDirection.x) * Mathf.Rad2Deg - 90f;
+        playerRB.rotation = angle;
+    }
+
+    void Shooting()
+    {
+        if (Input.GetKeyDown(KeyCode.Mouse0))
+        {
+            GameObject boolet = Instantiate(bulletObj, bulletPoint.position, bulletPoint.rotation);
+            Rigidbody2D bulletRB = boolet.GetComponent<Rigidbody2D>();
+            bulletRB.AddForce(bulletPoint.up * bulletSpeed, ForceMode2D.Impulse);
+            turnManager.ChangeTurns();
         }
     }
 
