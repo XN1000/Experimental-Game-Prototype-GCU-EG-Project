@@ -73,11 +73,12 @@ public class PlayerMovement : MonoBehaviour
 
     void Shooting()
     {
-        if (Input.GetKeyDown(KeyCode.Mouse0))
+        if (Input.GetKeyDown(KeyCode.Mouse0) && turnManager.isPlayersTurn)
         {
             GameObject boolet = Instantiate(bulletObj, bulletPoint.position, bulletPoint.rotation);
             Rigidbody2D bulletRB = boolet.GetComponent<Rigidbody2D>();
             bulletRB.AddForce(bulletPoint.up * bulletSpeed, ForceMode2D.Impulse);
+            Destroy(boolet, 1f);
             turnManager.ChangeTurns();
         }
     }
