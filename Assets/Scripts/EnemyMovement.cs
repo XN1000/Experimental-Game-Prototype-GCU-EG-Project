@@ -19,36 +19,41 @@ public class EnemyMovement : MonoBehaviour
 
     void Update()
     {
-        
+        transform.position = Vector3.MoveTowards(transform.position, pointOfMovement.position, movementSpeed * Time.deltaTime);
     }
 
     public void Move()
     {
         int randomChance = 0;
-        randomChance = Random.Range(1, 3);
-
-        /*transform.position = Vector3.MoveTowards(transform.position, pointOfMovement.position, movementSpeed * Time.deltaTime);
+        randomChance = Random.Range(1, 5);
 
         if (Vector3.Distance(transform.position, pointOfMovement.position) <= movementLength)
         {
-            if (!turnManager.isPlayersTurn)
+            if (randomChance == 1)
             {
-                if (randomChance == 1)
-                {
-                    pointOfMovement.position += new Vector3(Input.GetAxisRaw("Horizontal"), 0f, 0f);
-                    turnManager.ChangeTurns();
-                }
-                else
-                {
-                    pointOfMovement.position += new Vector3(0f, Input.GetAxisRaw("Vertical"), 0f);
-                    turnManager.ChangeTurns();
-                }
+                pointOfMovement.position = new Vector3(transform.position.x + movementLength, transform.position.y);
+                turnManager.ChangeTurns();
             }
-        }*/
+            else if (randomChance == 2)
+            {
+                pointOfMovement.position = new Vector3(transform.position.x, transform.position.y - movementLength);
+                turnManager.ChangeTurns();
+            }
+            else if (randomChance == 3)
+            {
+                pointOfMovement.position = new Vector3(transform.position.x - movementLength, transform.position.y);
+                turnManager.ChangeTurns();
+            }
+            else if (randomChance == 4)
+            {
+                pointOfMovement.position = new Vector3(transform.position.x, transform.position.y + movementLength);
+                turnManager.ChangeTurns();
+            }
+        }
     }
 
     public void Attack()
     {
-        
+        turnManager.ChangeTurns();
     }
 }

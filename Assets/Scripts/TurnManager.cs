@@ -45,17 +45,17 @@ public class TurnManager : MonoBehaviour
         yield return new WaitForSeconds(2);
 
         int randomChance = 0;
-        randomChance = Random.Range(1, 3);
+        randomChance = Random.Range(1, 4);
 
-        if (randomChance == 1)
+        if (randomChance == 1 || randomChance == 2)
         {
-            //enemyMovement.Move();
-            EnemyMove();
+            enemyMovement.Move();
+            //EnemyMove();
         }
         else
         {
-            //enemyMovement.Attack();
-            EnemyAttack();
+            enemyMovement.Attack();
+            //EnemyAttack();
         }
     }
 }
