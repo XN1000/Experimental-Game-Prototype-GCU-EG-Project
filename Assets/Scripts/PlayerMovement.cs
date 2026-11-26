@@ -16,7 +16,15 @@ public class PlayerMovement : MonoBehaviour
 
     private Vector2 mousePosition;
 
+    private Vector2 movementCueOffsetTotal;
+
+    private Vector2 movementCueOffsetX;
+
+    private Vector2 movementCueOffsetY;
+
     public GameObject bulletObj;
+
+    public GameObject movementCue;
 
     public Camera mainCam;
 
@@ -53,6 +61,7 @@ public class PlayerMovement : MonoBehaviour
             if (Mathf.Abs(Input.GetAxisRaw("Horizontal")) == 1f && turnManager.isPlayersTurn)
             {
                 pointOfMovement.position += new Vector3(Input.GetAxisRaw("Horizontal"), 0f, 0f);
+                Echolocation();
                 turnManager.ChangeTurns();
             }
             else if (Mathf.Abs(Input.GetAxisRaw("Vertical")) == 1f)
@@ -60,6 +69,7 @@ public class PlayerMovement : MonoBehaviour
             if (Mathf.Abs(Input.GetAxisRaw("Vertical")) == 1f && turnManager.isPlayersTurn)
             {
                 pointOfMovement.position += new Vector3(0f, Input.GetAxisRaw("Vertical"), 0f);
+                Echolocation();
                 turnManager.ChangeTurns();
             }
         }
@@ -69,6 +79,63 @@ public class PlayerMovement : MonoBehaviour
         Vector2 aimDirection = mousePosition -playerRB.position;
         float angle = Mathf.Atan2(aimDirection.y, aimDirection.x) * Mathf.Rad2Deg - 90f;
         playerRB.rotation = angle;
+    }
+
+    /*void EcholocationX()
+    {
+        int randomChance = 0;
+        randomChance = Random.Range(1, 3);
+
+        if (randomChance == 1)
+        {
+            movementCueOffsetX = new Vector2(1f, 0f);
+        }
+        else if (randomChance == 2)
+        {
+            movementCueOffsetX = new Vector2(-1f, 0f);
+        }
+
+        movementCueOffsetX = new Vector2(1f, 0f);
+
+        Vector2 playerPos = pointOfMovement.position;
+
+        GameObject echolocation = Instantiate(movementCue, playerPos * movementCueOffsetX, Quaternion.identity);
+        Destroy(echolocation, 2f);
+    }
+
+    void EcholocationY()
+    {
+        int randomChance = 0;
+        randomChance = Random.Range(1, 3);
+
+        if (randomChance == 1)
+        {
+            movementCueOffsetY = new Vector2(0f, 1f);
+        }
+        else if (randomChance == 2)
+        {
+            movementCueOffsetY = new Vector2(0f, -1f);
+        }
+
+        movementCueOffsetY = new Vector2(0f, 1f);
+
+        Vector2 playerPos = pointOfMovement.position;
+
+        GameObject echolocation = Instantiate(movementCue, playerPos * movementCueOffsetY, Quaternion.identity);
+        Destroy(echolocation, 2f);
+    }*/
+
+    void Echolocation()
+    {
+        Vector2 playerPos = pointOfMovement.position;
+
+        GameObject echolocation = Instantiate(movementCue, playerPos, Quaternion.identity);
+        Destroy(echolocation, 2f);
+    }
+
+    void FakeEcholocation()
+    {
+
     }
 
     void Shooting()

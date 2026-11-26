@@ -18,18 +18,6 @@ public class TurnManager : MonoBehaviour
         
     }
 
-    private void EnemyAttack()
-    {
-
-        ChangeTurns();
-    }
-
-    private void EnemyMove()
-    {
-
-        ChangeTurns();
-    }
-
     public void ChangeTurns()
     {
         isPlayersTurn = !isPlayersTurn;
