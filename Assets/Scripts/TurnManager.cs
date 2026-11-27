@@ -35,15 +35,17 @@ public class TurnManager : MonoBehaviour
         int randomChance = 0;
         randomChance = Random.Range(1, 4);
 
-        if (randomChance == 1 || randomChance == 2)
+        if (randomChance == 1)
         {
             enemyMovement.Move();
-            //EnemyMove();
+        }
+        else if (randomChance == 2)
+        {
+            enemyMovement.Attack();
         }
         else
         {
-            enemyMovement.Attack();
-            //EnemyAttack();
+            enemyMovement.FakeOut();
         }
     }
 }
