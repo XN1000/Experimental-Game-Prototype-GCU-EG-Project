@@ -5,12 +5,20 @@ public class EnemyMovement : MonoBehaviour
     [SerializeField] private float movementSpeed = 7.5f;
 
     [SerializeField] private float movementLength = 1f;
+
+    [SerializeField] private float bulletSpeed = 75f;
     
     public Transform pointOfMovement;
+
+    public Transform bulletPoint;
 
     public GameObject bulletObj;
 
     public GameObject movementCue;
+
+    private GameObject playerMovementCue;
+
+    private Vector2 movementCuePos;
 
     private Vector2 movementCueOffsetX;
 
@@ -55,12 +63,12 @@ public class EnemyMovement : MonoBehaviour
                 Echolocation();
                 turnManager.ChangeTurns();
             }
-            /*else if (randomChance == 4)
+            else if (randomChance == 4)
             {
                 pointOfMovement.position = new Vector3(transform.position.x, transform.position.y + movementLength);
                 Echolocation();
                 turnManager.ChangeTurns();
-            }*/
+            }
         }
     }
 
@@ -69,7 +77,7 @@ public class EnemyMovement : MonoBehaviour
         Vector2 enemyPos = pointOfMovement.position;
 
         GameObject echolocation = Instantiate(movementCue, enemyPos, Quaternion.identity);
-        Destroy(echolocation, 2f);
+        Destroy(echolocation, 5f);
     }
 
     void FakeEcholocationX()
@@ -84,12 +92,12 @@ public class EnemyMovement : MonoBehaviour
         if (randomChance == 1)
         {
             GameObject fakeEcholocation = Instantiate(movementCue, enemyPos + movementCueOffsetX, Quaternion.identity);
-            Destroy(fakeEcholocation, 1.1f);
+            Destroy(fakeEcholocation, 5f);
         }
         else
         {
             GameObject fakeEcholocation = Instantiate(movementCue, enemyPos - movementCueOffsetX, Quaternion.identity);
-            Destroy(fakeEcholocation, 1.1f);
+            Destroy(fakeEcholocation, 5f);
         }
     }
 
@@ -105,12 +113,12 @@ public class EnemyMovement : MonoBehaviour
         if (randomChance == 1)
         {
             GameObject fakeEcholocation = Instantiate(movementCue, enemyPos + movementCueOffsetY, Quaternion.identity);
-            Destroy(fakeEcholocation, 1.1f);
+            Destroy(fakeEcholocation, 5f);
         }
         else
         {
             GameObject fakeEcholocation = Instantiate(movementCue, enemyPos - movementCueOffsetY, Quaternion.identity);
-            Destroy(fakeEcholocation, 1.1f);
+            Destroy(fakeEcholocation, 5f);
         }
     }
 
@@ -133,7 +141,44 @@ public class EnemyMovement : MonoBehaviour
 
     public void Attack()
     {
+        playerMovementCue = GameObject.FindGameObjectWithTag("PlayerMovementCue");
 
+        if (playerMovementCue == null)
+        {
+            AlternateChoice();
+            turnManager.ChangeTurns();
+        }
+        else
+        {
+            Shoot();
+            turnManager.ChangeTurns();
+        }
+    }
+
+    void Shoot()
+    {
+        GameObject boolet = Instantiate(bulletObj, bulletPoint.position, bulletPoint.rotation);
+        Rigidbody2D bulletRB = boolet.GetComponent<Rigidbody2D>();
+        bulletRB.AddForce(bulletPoint.up * bulletSpeed, ForceMode2D.Impulse);
+        Destroy(boolet, 1f);
+        //turnManager.ChangeTurns();
+    }
+
+    void AlternateChoice()
+    {
+        int randomChance = 0;
+        randomChance = Random.Range(1, 3);
+
+        if (randomChance == 1)
+        {
+            Move();
+            //turnManager.ChangeTurns();
+        }
+        else
+        {
+            FakeOut();
+            //turnManager.ChangeTurns();
+        }
         turnManager.ChangeTurns();
     }
 }

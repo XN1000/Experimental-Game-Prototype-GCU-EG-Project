@@ -12,8 +12,8 @@ GameObject:
   - component: {fileID: 3666203269504376626}
   - component: {fileID: 9040758173167843670}
   m_Layer: 0
-  m_Name: Movement Cue
-  m_TagString: Untagged
+  m_Name: Player Movement Cue
+  m_TagString: PlayerMovementCue
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
