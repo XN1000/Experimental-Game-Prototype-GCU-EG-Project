@@ -16,6 +16,8 @@ public class EnemyMovement : MonoBehaviour
 
     public GameObject movementCue;
 
+    //public GameObject playerShotCue;
+
     private GameObject playerMovementCue;
 
     private Vector2 movementCuePos;
@@ -153,6 +155,19 @@ public class EnemyMovement : MonoBehaviour
             Shoot();
             turnManager.ChangeTurns();
         }
+
+        //playerShotCue = GameObject.FindGameObjectWithTag("ShotFiredCue");
+
+        /*if (playerShotCue == null)
+        {
+            AlternateChoice();
+            turnManager.ChangeTurns();
+        }
+        else
+        {
+            Shoot();
+            turnManager.ChangeTurns();
+        }*/
     }
 
     void Shoot()
@@ -161,7 +176,6 @@ public class EnemyMovement : MonoBehaviour
         Rigidbody2D bulletRB = boolet.GetComponent<Rigidbody2D>();
         bulletRB.AddForce(bulletPoint.up * bulletSpeed, ForceMode2D.Impulse);
         Destroy(boolet, 1f);
-        //turnManager.ChangeTurns();
     }
 
     void AlternateChoice()
@@ -172,12 +186,10 @@ public class EnemyMovement : MonoBehaviour
         if (randomChance == 1)
         {
             Move();
-            //turnManager.ChangeTurns();
         }
         else
         {
             FakeOut();
-            //turnManager.ChangeTurns();
         }
         turnManager.ChangeTurns();
     }

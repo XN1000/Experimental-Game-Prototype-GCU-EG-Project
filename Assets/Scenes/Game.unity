@@ -853,6 +853,7 @@ MonoBehaviour:
   bulletPoint: {fileID: 1558375456}
   bulletObj: {fileID: 4928549349486969745, guid: f829cafba67e2a94794f03d57b1eecf2, type: 3}
   movementCue: {fileID: 5917539931933117840, guid: a59635e5885387a499dfb47bf185db8a, type: 3}
+  shotFiredCue: {fileID: 8746037201310176415, guid: d1ee6471eefe1ee4b8daf565f027f2dd, type: 3}
   mainCam: {fileID: 463958005}
 --- !u!58 &1322409687
 CircleCollider2D:
@@ -928,6 +929,7 @@ GameObject:
   - component: {fileID: 1414100366}
   - component: {fileID: 1414100365}
   - component: {fileID: 1414100367}
+  - component: {fileID: 1414100368}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: Enemy
@@ -1030,6 +1032,33 @@ MonoBehaviour:
   bulletPoint: {fileID: 5036076}
   bulletObj: {fileID: 4928549349486969745, guid: f829cafba67e2a94794f03d57b1eecf2, type: 3}
   movementCue: {fileID: 5917539931933117840, guid: 329da9eb7b3cb05428668e87413b74a3, type: 3}
+--- !u!50 &1414100368
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1414100364}
+  m_BodyType: 0
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 0
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 0
 --- !u!1 &1558375455
 GameObject:
   m_ObjectHideFlags: 0

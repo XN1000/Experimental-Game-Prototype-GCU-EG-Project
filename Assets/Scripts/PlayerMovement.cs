@@ -24,6 +24,8 @@ public class PlayerMovement : MonoBehaviour
 
     public GameObject movementCue;
 
+    public GameObject shotFiredCue;
+
     public Camera mainCam;
 
     private TurnManager turnManager;
@@ -159,6 +161,11 @@ public class PlayerMovement : MonoBehaviour
             Rigidbody2D bulletRB = boolet.GetComponent<Rigidbody2D>();
             bulletRB.AddForce(bulletPoint.up * bulletSpeed, ForceMode2D.Impulse);
             Destroy(boolet, 1f);
+
+            /*Vector2 playerPos = pointOfMovement.position;
+            GameObject playerShot = Instantiate(shotFiredCue, playerPos, Quaternion.identity);
+            Destroy(playerShot, 5f);*/
+
             turnManager.ChangeTurns();
         }
     }
