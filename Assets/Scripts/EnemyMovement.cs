@@ -16,7 +16,9 @@ public class EnemyMovement : MonoBehaviour
 
     public GameObject movementCue;
 
-    //public GameObject playerShotCue;
+    public GameObject playerShotCue;
+
+    public GameObject muzzleFlash;
 
     private GameObject playerMovementCue;
 
@@ -172,10 +174,19 @@ public class EnemyMovement : MonoBehaviour
 
     void Shoot()
     {
-        GameObject boolet = Instantiate(bulletObj, bulletPoint.position, bulletPoint.rotation);
+        /*GameObject boolet = Instantiate(bulletObj, bulletPoint.position, bulletPoint.rotation);
         Rigidbody2D bulletRB = boolet.GetComponent<Rigidbody2D>();
         bulletRB.AddForce(bulletPoint.up * bulletSpeed, ForceMode2D.Impulse);
+        Destroy(boolet, 1f);*/
+
+        GameObject boolet = Instantiate(bulletObj, bulletPoint.position, bulletPoint.rotation);
+        Rigidbody2D bulletRB = boolet.GetComponent<Rigidbody2D>();
+        Vector2 bulletDirection = playerMovementCue.transform.position - transform.position;
+        bulletRB.linearVelocity = new Vector2 (bulletDirection.x, bulletDirection.y).normalized * bulletSpeed;
         Destroy(boolet, 1f);
+
+        GameObject flash = Instantiate(muzzleFlash, bulletPoint.position, bulletPoint.rotation);
+        Destroy(flash, 0.05f);
     }
 
     void AlternateChoice()
