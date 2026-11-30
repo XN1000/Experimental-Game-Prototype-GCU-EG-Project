@@ -6,7 +6,7 @@ public class EnemyMovement : MonoBehaviour
 
     [SerializeField] private float movementLength = 1f;
 
-    [SerializeField] private float bulletSpeed = 75f;
+    [SerializeField] private float bulletSpeed = 100f;
     
     public Transform pointOfMovement;
 
@@ -67,7 +67,7 @@ public class EnemyMovement : MonoBehaviour
                 Echolocation();
                 turnManager.ChangeTurns();
             }
-            else if (randomChance == 4)
+            else
             {
                 pointOfMovement.position = new Vector3(transform.position.x, transform.position.y + movementLength);
                 Echolocation();
@@ -202,6 +202,20 @@ public class EnemyMovement : MonoBehaviour
         {
             FakeOut();
         }
-        turnManager.ChangeTurns();
+    }
+
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.tag == "PlayerBullet")
+        {
+            Debug.Log("Enemy hit by bullet!");
+            Destroy(other.gameObject);
+            PlayerWin();
+        }
+    }
+
+    void PlayerWin()
+    {
+        Debug.Log("Player Win!");
     }
 }

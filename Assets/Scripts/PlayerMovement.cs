@@ -6,9 +6,7 @@ public class PlayerMovement : MonoBehaviour
 
     [SerializeField] private float movementLength = 1f;
 
-    [SerializeField] private float bulletSpeed = 75f;
-
-    [SerializeField] private bool hasHitWall = false;
+    [SerializeField] private float bulletSpeed = 100f;
     
     public Transform pointOfMovement;
 
@@ -49,11 +47,6 @@ public class PlayerMovement : MonoBehaviour
         Shooting();
 
         FakeOut();
-
-        if (hasHitWall)
-        {
-            return;
-        }
     }
 
     void Movement()
@@ -175,19 +168,18 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
-    void OnTriggerStay2D(Collider2D other)
+    void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.tag == "Wall")
+        if (other.tag == "EnemyBullet")
         {
-            hasHitWall = true;
+            Debug.Log("Player hit by bullet!");
+            Destroy(other.gameObject);
+            GameOver();
         }
     }
 
-    void OnTriggerExit2D(Collider2D other)
+    void GameOver()
     {
-        if (other.tag == "Wall")
-        {
-            hasHitWall = false;
-        }
+        Debug.Log("Player Loss!");
     }
 }
