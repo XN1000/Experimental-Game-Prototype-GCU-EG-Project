@@ -25,6 +25,8 @@ public class EnemyMovement : MonoBehaviour
 
     private GameObject playerMovementCue;
 
+    public GameObject[] spawnPoints;
+
     private Vector2 movementCuePos;
 
     private Vector2 movementCueOffsetX;
@@ -38,6 +40,7 @@ public class EnemyMovement : MonoBehaviour
     {
         pointOfMovement.parent = null;
         turnManager = GameObject.FindGameObjectWithTag("GameController").GetComponent<TurnManager>();
+        RandomSpawn();
     }
 
     void Update()
@@ -215,5 +218,12 @@ public class EnemyMovement : MonoBehaviour
             Destroy(other.gameObject);
             playerIsHit = true;
         }
+    }
+
+    void RandomSpawn()
+    {
+        spawnPoints = GameObject.FindGameObjectsWithTag("SpawnPoint");
+        int spawns = Random.Range(0, spawnPoints.Length);
+        pointOfMovement.position = spawnPoints[spawns].transform.position;
     }
 }
