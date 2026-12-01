@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Audio;
 
 public class EnemyMovement : MonoBehaviour
 {
@@ -45,7 +46,7 @@ public class EnemyMovement : MonoBehaviour
     public void Move()
     {
         int randomChance = 0;
-        randomChance = Random.Range(1, 4);
+        randomChance = Random.Range(1, 5);
 
         if (Vector3.Distance(transform.position, pointOfMovement.position) <= movementLength)
         {
@@ -81,7 +82,7 @@ public class EnemyMovement : MonoBehaviour
         Vector2 enemyPos = pointOfMovement.position;
 
         GameObject echolocation = Instantiate(movementCue, enemyPos, Quaternion.identity);
-        Destroy(echolocation, 5f);
+        Destroy(echolocation, 3f);
     }
 
     void FakeEcholocationX()
@@ -96,12 +97,12 @@ public class EnemyMovement : MonoBehaviour
         if (randomChance == 1)
         {
             GameObject fakeEcholocation = Instantiate(movementCue, enemyPos + movementCueOffsetX, Quaternion.identity);
-            Destroy(fakeEcholocation, 5f);
+            Destroy(fakeEcholocation, 3f);
         }
         else
         {
             GameObject fakeEcholocation = Instantiate(movementCue, enemyPos - movementCueOffsetX, Quaternion.identity);
-            Destroy(fakeEcholocation, 5f);
+            Destroy(fakeEcholocation, 3f);
         }
     }
 
@@ -117,12 +118,12 @@ public class EnemyMovement : MonoBehaviour
         if (randomChance == 1)
         {
             GameObject fakeEcholocation = Instantiate(movementCue, enemyPos + movementCueOffsetY, Quaternion.identity);
-            Destroy(fakeEcholocation, 5f);
+            Destroy(fakeEcholocation, 3f);
         }
         else
         {
             GameObject fakeEcholocation = Instantiate(movementCue, enemyPos - movementCueOffsetY, Quaternion.identity);
-            Destroy(fakeEcholocation, 5f);
+            Destroy(fakeEcholocation, 3f);
         }
     }
 
@@ -209,7 +210,7 @@ public class EnemyMovement : MonoBehaviour
         if (other.tag == "PlayerBullet")
         {
             Debug.Log("Enemy hit by bullet!");
-            Destroy(other.gameObject);
+            //Destroy(other.gameObject);
             PlayerWin();
         }
     }

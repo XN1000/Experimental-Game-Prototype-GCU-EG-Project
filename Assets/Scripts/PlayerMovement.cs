@@ -83,7 +83,7 @@ public class PlayerMovement : MonoBehaviour
         Vector2 playerPos = pointOfMovement.position;
 
         GameObject echolocation = Instantiate(movementCue, playerPos, Quaternion.identity);
-        Destroy(echolocation, 5f);
+        Destroy(echolocation, 3f);
     }
 
     void FakeEcholocationX()
@@ -98,12 +98,12 @@ public class PlayerMovement : MonoBehaviour
         if (randomChance == 1)
         {
             GameObject fakeEcholocation = Instantiate(movementCue, playerPos + movementCueOffsetX, Quaternion.identity);
-            Destroy(fakeEcholocation, 5f);
+            Destroy(fakeEcholocation, 3f);
         }
         else
         {
             GameObject fakeEcholocation = Instantiate(movementCue, playerPos - movementCueOffsetX, Quaternion.identity);
-            Destroy(fakeEcholocation, 5f);
+            Destroy(fakeEcholocation, 3f);
         }
     }
 
@@ -119,12 +119,12 @@ public class PlayerMovement : MonoBehaviour
         if (randomChance == 1)
         {
             GameObject fakeEcholocation = Instantiate(movementCue, playerPos + movementCueOffsetY, Quaternion.identity);
-            Destroy(fakeEcholocation, 5f);
+            Destroy(fakeEcholocation, 3f);
         }
         else
         {
             GameObject fakeEcholocation = Instantiate(movementCue, playerPos - movementCueOffsetY, Quaternion.identity);
-            Destroy(fakeEcholocation, 5f);
+            Destroy(fakeEcholocation, 3f);
         }
     }
 
