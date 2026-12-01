@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 8318688086788572902}
   - component: {fileID: 3666203269504376626}
   - component: {fileID: 9040758173167843670}
-  - component: {fileID: 8939933767652934128}
+  - component: {fileID: -27738327717962155}
   m_Layer: 0
   m_Name: Player Movement Cue
   m_TagString: PlayerMovementCue
@@ -116,7 +116,7 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!82 &8939933767652934128
+--- !u!82 &-27738327717962155
 AudioSource:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

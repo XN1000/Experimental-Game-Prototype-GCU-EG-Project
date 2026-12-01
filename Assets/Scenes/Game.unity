@@ -748,8 +748,8 @@ GameObject:
   - component: {fileID: 1322409685}
   - component: {fileID: 1322409684}
   - component: {fileID: 1322409686}
-  - component: {fileID: 1322409688}
   - component: {fileID: 1322409689}
+  - component: {fileID: 1322409690}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -845,9 +845,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 18de8dbc34235c54486c929f25881e80, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  movementSpeed: 7.5
-  movementLength: 1
-  bulletSpeed: 100
   pointOfMovement: {fileID: 2102515904}
   bulletPoint: {fileID: 1558375456}
   bulletObj: {fileID: 4928549349486969745, guid: f829cafba67e2a94794f03d57b1eecf2, type: 3}
@@ -855,33 +852,6 @@ MonoBehaviour:
   shotFiredCue: {fileID: 8746037201310176415, guid: d1ee6471eefe1ee4b8daf565f027f2dd, type: 3}
   muzzleFlash: {fileID: 6849973473668163546, guid: 4131030a1abf82f41bb2ab1f4dcf1154, type: 3}
   mainCam: {fileID: 463958005}
---- !u!50 &1322409688
-Rigidbody2D:
-  serializedVersion: 5
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1322409683}
-  m_BodyType: 0
-  m_Simulated: 1
-  m_UseFullKinematicContacts: 0
-  m_UseAutoMass: 0
-  m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_GravityScale: 0
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_Interpolate: 0
-  m_SleepingMode: 1
-  m_CollisionDetection: 0
-  m_Constraints: 0
 --- !u!58 &1322409689
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -918,6 +888,33 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.5
+--- !u!50 &1322409690
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1322409683}
+  m_BodyType: 0
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 0
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 0
 --- !u!1 &1414100364
 GameObject:
   m_ObjectHideFlags: 0
@@ -929,8 +926,8 @@ GameObject:
   - component: {fileID: 1414100366}
   - component: {fileID: 1414100365}
   - component: {fileID: 1414100367}
-  - component: {fileID: 1414100368}
   - component: {fileID: 1414100369}
+  - component: {fileID: 1414100370}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: Enemy
@@ -1026,42 +1023,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d999a0018ddb61d4a93bffd5d429c308, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMovement
-  movementSpeed: 7.5
-  movementLength: 1
-  bulletSpeed: 100
   pointOfMovement: {fileID: 1930206325}
   bulletPoint: {fileID: 5036076}
   bulletObj: {fileID: 4928549349486969745, guid: 9dcefa0565f77184c8c1400aba65cb7b, type: 3}
   movementCue: {fileID: 5917539931933117840, guid: 329da9eb7b3cb05428668e87413b74a3, type: 3}
   playerShotCue: {fileID: 0}
   muzzleFlash: {fileID: 6849973473668163546, guid: 4131030a1abf82f41bb2ab1f4dcf1154, type: 3}
---- !u!50 &1414100368
-Rigidbody2D:
-  serializedVersion: 5
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1414100364}
-  m_BodyType: 0
-  m_Simulated: 1
-  m_UseFullKinematicContacts: 0
-  m_UseAutoMass: 0
-  m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_GravityScale: 0
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_Interpolate: 0
-  m_SleepingMode: 1
-  m_CollisionDetection: 0
-  m_Constraints: 0
 --- !u!58 &1414100369
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -1098,6 +1065,33 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.5
+--- !u!50 &1414100370
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1414100364}
+  m_BodyType: 0
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 0
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 0
 --- !u!1 &1558375455
 GameObject:
   m_ObjectHideFlags: 0

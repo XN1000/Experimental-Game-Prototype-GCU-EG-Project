@@ -2,11 +2,11 @@ using UnityEngine;
 
 public class PlayerMovement : MonoBehaviour
 {
-    [SerializeField] private float movementSpeed = 7.5f;
+    private float movementSpeed = 7.5f;
 
-    [SerializeField] private float movementLength = 1f;
+    private float movementLength = 1f;
 
-    [SerializeField] private float bulletSpeed = 100f;
+    private float bulletSpeed = 80f;
     
     public Transform pointOfMovement;
 
@@ -170,7 +170,7 @@ public class PlayerMovement : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.tag == "EnemyBullet")
+        if (other.CompareTag("EnemyBullet"))
         {
             Debug.Log("Player hit by bullet!");
             Destroy(other.gameObject);

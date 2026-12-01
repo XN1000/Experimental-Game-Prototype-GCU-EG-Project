@@ -1,13 +1,13 @@
+using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.Audio;
 
 public class EnemyMovement : MonoBehaviour
 {
-    [SerializeField] private float movementSpeed = 7.5f;
+    private float movementSpeed = 7.5f;
 
-    [SerializeField] private float movementLength = 1f;
+    private float movementLength = 1f;
 
-    [SerializeField] private float bulletSpeed = 100f;
+    private float bulletSpeed = 80f;
     
     public Transform pointOfMovement;
 
@@ -207,10 +207,10 @@ public class EnemyMovement : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.tag == "PlayerBullet")
+        if (other.CompareTag("PlayerBullet"))
         {
             Debug.Log("Enemy hit by bullet!");
-            //Destroy(other.gameObject);
+            Destroy(other.gameObject);
             PlayerWin();
         }
     }

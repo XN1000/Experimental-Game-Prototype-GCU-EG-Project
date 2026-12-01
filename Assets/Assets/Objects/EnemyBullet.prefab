@@ -11,8 +11,8 @@ GameObject:
   - component: {fileID: 52755447254644058}
   - component: {fileID: 6112610633642385468}
   - component: {fileID: 7422343869144097139}
-  - component: {fileID: 1140632338545475735}
-  - component: {fileID: -1915802321644414559}
+  - component: {fileID: 6419880227960923064}
+  - component: {fileID: 270962470192018115}
   m_Layer: 0
   m_Name: EnemyBullet
   m_TagString: EnemyBullet
@@ -132,7 +132,7 @@ CapsuleCollider2D:
   m_Offset: {x: 0, y: 0}
   m_Size: {x: 1, y: 2}
   m_Direction: 0
---- !u!50 &1140632338545475735
+--- !u!50 &6419880227960923064
 Rigidbody2D:
   serializedVersion: 5
   m_ObjectHideFlags: 0
@@ -159,7 +159,7 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
---- !u!82 &-1915802321644414559
+--- !u!82 &270962470192018115
 AudioSource:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
