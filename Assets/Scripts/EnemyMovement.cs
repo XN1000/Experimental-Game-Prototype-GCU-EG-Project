@@ -8,6 +8,8 @@ public class EnemyMovement : MonoBehaviour
     private float movementLength = 1f;
 
     private float bulletSpeed = 80f;
+
+    public bool playerIsHit = false;
     
     public Transform pointOfMovement;
 
@@ -209,14 +211,9 @@ public class EnemyMovement : MonoBehaviour
     {
         if (other.CompareTag("PlayerBullet"))
         {
-            Debug.Log("Enemy hit by bullet!");
+            //Debug.Log("Enemy hit by bullet!");
             Destroy(other.gameObject);
-            PlayerWin();
+            playerIsHit = true;
         }
-    }
-
-    void PlayerWin()
-    {
-        Debug.Log("Player Win!");
     }
 }
