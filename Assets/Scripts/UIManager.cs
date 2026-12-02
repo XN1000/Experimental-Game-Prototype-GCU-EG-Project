@@ -1,6 +1,7 @@
 using UnityEngine;
 using TMPro;
 using System.Collections;
+using UnityEngine.UI;
 
 public class UIManager : MonoBehaviour
 {
@@ -18,6 +19,8 @@ public class UIManager : MonoBehaviour
 
     public TMP_Text turnCountdownText;
 
+    public Image canShootIndicator;
+
     private bool controlsToggle = false;
 
     public PlayerMovement playerMovement;
@@ -31,6 +34,7 @@ public class UIManager : MonoBehaviour
         enemyMovement = GameObject.FindGameObjectWithTag("Enemy").GetComponent<EnemyMovement>();
         playerMovement = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerMovement>();
         turnManager = GameObject.FindGameObjectWithTag("GameController").GetComponent<TurnManager>();
+        canShootIndicator.GetComponent<Image>();
 
         playerKillText.text = "You have been killed.";
         enemyKillText.text = "You have survived.";
@@ -50,6 +54,8 @@ public class UIManager : MonoBehaviour
         TurnNotice();
 
         CountdownNotice();
+
+        ShootingNotice();
     }
 
     void PlayerWin()
@@ -124,5 +130,17 @@ public class UIManager : MonoBehaviour
     void CountdownNotice()
     {
         turnCountdownText.text = Mathf.RoundToInt(playerMovement.choiceTimer).ToString();
+    }
+
+    void ShootingNotice()
+    {
+        if (playerMovement.canFire)
+        {
+            canShootIndicator.GetComponent<Image>().color = Color.white;
+        }
+        else
+        {
+            canShootIndicator.GetComponent<Image>().color = Color.dimGray;
+        }
     }
 }

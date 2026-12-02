@@ -11,7 +11,7 @@ public class PlayerMovement : MonoBehaviour
 
     public float choiceTimer = 15f;
 
-    private bool canFire = true;
+    public bool canFire = true;
 
     public bool enemyIsHit = false;
     

@@ -1,4 +1,4 @@
-using Unity.VisualScripting;
+using System.Collections;
 using UnityEngine;
 
 public class EnemyMovement : MonoBehaviour
@@ -10,6 +10,8 @@ public class EnemyMovement : MonoBehaviour
     private float bulletSpeed = 80f;
 
     public bool playerIsHit = false;
+
+    public bool canFire = true;
     
     public Transform pointOfMovement;
 
@@ -161,16 +163,36 @@ public class EnemyMovement : MonoBehaviour
 
     void Shoot()
     {
-        GameObject boolet = Instantiate(bulletObj, bulletPoint.position, bulletPoint.rotation);
-        Rigidbody2D bulletRB = boolet.GetComponent<Rigidbody2D>();
-        Vector2 bulletDirection = playerMovementCue.transform.position - transform.position;
-        bulletRB.linearVelocity = new Vector2 (bulletDirection.x, bulletDirection.y).normalized * bulletSpeed;
-        Destroy(boolet, 1f);
+        if (canFire)
+        {
+            GameObject boolet = Instantiate(bulletObj, bulletPoint.position, bulletPoint.rotation);
+            Rigidbody2D bulletRB = boolet.GetComponent<Rigidbody2D>();
+            Vector2 bulletDirection = playerMovementCue.transform.position - transform.position;
+            bulletRB.linearVelocity = new Vector2 (bulletDirection.x, bulletDirection.y).normalized * bulletSpeed;
+            Destroy(boolet, 1f);
 
-        GameObject flash = Instantiate(muzzleFlash, bulletPoint.position, bulletPoint.rotation);
-        Destroy(flash, 0.05f);
+            GameObject flash = Instantiate(muzzleFlash, bulletPoint.position, bulletPoint.rotation);
+            Destroy(flash, 0.05f);
+
+            canFire = false;
+
+            if (canFire == false)
+            {
+                StartCoroutine(ResetFiringAbiltity());
+            }
+        }
+        else
+        {
+            AlternateChoice();
+        }
 
         turnManager.ChangeTurns();
+    }
+
+    IEnumerator ResetFiringAbiltity()
+    {
+        yield return new WaitForSeconds(17f);
+        canFire = true;
     }
 
     void AlternateChoice()
