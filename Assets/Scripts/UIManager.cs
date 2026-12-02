@@ -1,6 +1,5 @@
 using UnityEngine;
 using TMPro;
-using Unity.VisualScripting;
 using System.Collections;
 
 public class UIManager : MonoBehaviour
@@ -15,22 +14,29 @@ public class UIManager : MonoBehaviour
 
     public TMP_Text tutorialText;
 
+    public TMP_Text turnText;
+
+    public TMP_Text turnCountdownText;
+
     private bool controlsToggle = false;
 
     public PlayerMovement playerMovement;
 
     public EnemyMovement enemyMovement;
 
+    public TurnManager turnManager;
+
     void Start()
     {
+        enemyMovement = GameObject.FindGameObjectWithTag("Enemy").GetComponent<EnemyMovement>();
+        playerMovement = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerMovement>();
+        turnManager = GameObject.FindGameObjectWithTag("GameController").GetComponent<TurnManager>();
+
         playerKillText.text = "You have been killed.";
         enemyKillText.text = "You have survived.";
         controlsTipText.text = "Press F1 for instructions";
         controlsLayoutText.text = "Left Mouse: Shoot\nWASD: Move\nF: Distraction";
         tutorialText.text = "The enemy is in the room with you.\nNeither of you can see each other.\nUse your abilities to outsmart it.";
-
-        enemyMovement = GameObject.FindGameObjectWithTag("Enemy").GetComponent<EnemyMovement>();
-        playerMovement = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerMovement>();
     }
 
     void Update()
@@ -40,6 +46,10 @@ public class UIManager : MonoBehaviour
         PlayerLoss();
 
         ControlsToggle();
+
+        TurnNotice();
+
+        CountdownNotice();
     }
 
     void PlayerWin()
@@ -95,5 +105,24 @@ public class UIManager : MonoBehaviour
             controlsLayoutText.enabled = false;
             tutorialText.enabled = false;
         }
+    }
+
+    void TurnNotice()
+    {
+        if (turnManager.isPlayersTurn)
+        {
+            turnText.text = "Your Move.";
+            turnCountdownText.enabled = true;
+        }
+        else
+        {
+            turnText.text = "Its Move.";
+            turnCountdownText.enabled = false;
+        }
+    }
+
+    void CountdownNotice()
+    {
+        turnCountdownText.text = Mathf.RoundToInt(playerMovement.choiceTimer).ToString();
     }
 }

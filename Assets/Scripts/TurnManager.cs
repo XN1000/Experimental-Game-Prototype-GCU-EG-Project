@@ -6,11 +6,14 @@ public class TurnManager : MonoBehaviour
     public bool isPlayersTurn;
     private EnemyMovement enemyMovement;
 
+    private PlayerMovement playerMovement;
+
 
     void Start()
     {
         isPlayersTurn = true;
         enemyMovement = GameObject.FindGameObjectWithTag("Enemy").GetComponent<EnemyMovement>();
+        playerMovement = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerMovement>();
     }
 
     void Update()
@@ -26,6 +29,10 @@ public class TurnManager : MonoBehaviour
         {
             StartCoroutine(EnemysTurn());
         }
+        else if (isPlayersTurn)
+        {
+            playerMovement.choiceTimer = 15f;
+        }
     }
 
     private IEnumerator EnemysTurn()
@@ -33,7 +40,7 @@ public class TurnManager : MonoBehaviour
         yield return new WaitForSeconds(2);
 
         int randomChance = 0;
-        randomChance = Random.Range(1, 4);
+        randomChance = Random.Range(1, 5);
 
         if (randomChance == 1)
         {
@@ -43,9 +50,13 @@ public class TurnManager : MonoBehaviour
         {
             enemyMovement.Attack();
         }
-        else
+        else if (randomChance == 3)
         {
             enemyMovement.FakeOut();
+        }
+        else
+        {
+            enemyMovement.SkipTurn();
         }
     }
 }

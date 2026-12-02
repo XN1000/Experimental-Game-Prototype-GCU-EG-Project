@@ -59,26 +59,23 @@ public class EnemyMovement : MonoBehaviour
             {
                 pointOfMovement.position = new Vector3(transform.position.x + movementLength, transform.position.y);
                 Echolocation();
-                turnManager.ChangeTurns();
             }
             else if (randomChance == 2)
             {
                 pointOfMovement.position = new Vector3(transform.position.x, transform.position.y - movementLength);
                 Echolocation();
-                turnManager.ChangeTurns();
             }
             else if (randomChance == 3)
             {
                 pointOfMovement.position = new Vector3(transform.position.x - movementLength, transform.position.y);
                 Echolocation();
-                turnManager.ChangeTurns();
             }
             else
             {
                 pointOfMovement.position = new Vector3(transform.position.x, transform.position.y + movementLength);
                 Echolocation();
-                turnManager.ChangeTurns();
             }
+            turnManager.ChangeTurns();
         }
     }
 
@@ -140,13 +137,12 @@ public class EnemyMovement : MonoBehaviour
         if (randomChance == 1)
         {
             FakeEcholocationX();
-            turnManager.ChangeTurns();
         }
         else
         {
             FakeEcholocationY();
-            turnManager.ChangeTurns();
         }
+        turnManager.ChangeTurns();
     }
 
     public void Attack()
@@ -156,35 +152,15 @@ public class EnemyMovement : MonoBehaviour
         if (playerMovementCue == null)
         {
             AlternateChoice();
-            turnManager.ChangeTurns();
         }
         else
         {
             Shoot();
-            turnManager.ChangeTurns();
         }
-
-        //playerShotCue = GameObject.FindGameObjectWithTag("ShotFiredCue");
-
-        /*if (playerShotCue == null)
-        {
-            AlternateChoice();
-            turnManager.ChangeTurns();
-        }
-        else
-        {
-            Shoot();
-            turnManager.ChangeTurns();
-        }*/
     }
 
     void Shoot()
     {
-        /*GameObject boolet = Instantiate(bulletObj, bulletPoint.position, bulletPoint.rotation);
-        Rigidbody2D bulletRB = boolet.GetComponent<Rigidbody2D>();
-        bulletRB.AddForce(bulletPoint.up * bulletSpeed, ForceMode2D.Impulse);
-        Destroy(boolet, 1f);*/
-
         GameObject boolet = Instantiate(bulletObj, bulletPoint.position, bulletPoint.rotation);
         Rigidbody2D bulletRB = boolet.GetComponent<Rigidbody2D>();
         Vector2 bulletDirection = playerMovementCue.transform.position - transform.position;
@@ -193,28 +169,38 @@ public class EnemyMovement : MonoBehaviour
 
         GameObject flash = Instantiate(muzzleFlash, bulletPoint.position, bulletPoint.rotation);
         Destroy(flash, 0.05f);
+
+        turnManager.ChangeTurns();
     }
 
     void AlternateChoice()
     {
         int randomChance = 0;
-        randomChance = Random.Range(1, 3);
+        randomChance = Random.Range(1, 4);
 
         if (randomChance == 1)
         {
             Move();
         }
-        else
+        else if (randomChance == 2)
         {
             FakeOut();
         }
+        else
+        {
+            SkipTurn();
+        }
+    }
+
+    public void SkipTurn()
+    {
+        turnManager.ChangeTurns();
     }
 
     void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("PlayerBullet"))
         {
-            //Debug.Log("Enemy hit by bullet!");
             Destroy(other.gameObject);
             playerIsHit = true;
         }

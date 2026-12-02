@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class PlayerMovement : MonoBehaviour
@@ -7,6 +8,10 @@ public class PlayerMovement : MonoBehaviour
     private float movementLength = 1f;
 
     private float bulletSpeed = 80f;
+
+    public float choiceTimer = 15f;
+
+    private bool canFire = true;
 
     public bool enemyIsHit = false;
     
@@ -49,6 +54,8 @@ public class PlayerMovement : MonoBehaviour
         Shooting();
 
         FakeOut();
+
+        ChoiceTiming();
     }
 
     void Movement()
@@ -152,7 +159,7 @@ public class PlayerMovement : MonoBehaviour
 
     void Shooting()
     {
-        if (Input.GetKeyDown(KeyCode.Mouse0) && turnManager.isPlayersTurn)
+        if (Input.GetKeyDown(KeyCode.Mouse0) && turnManager.isPlayersTurn && canFire)
         {
             GameObject boolet = Instantiate(bulletObj, bulletPoint.position, bulletPoint.rotation);
             Rigidbody2D bulletRB = boolet.GetComponent<Rigidbody2D>();
@@ -162,11 +169,36 @@ public class PlayerMovement : MonoBehaviour
             GameObject flash = Instantiate(muzzleFlash, bulletPoint.position, bulletPoint.rotation);
             Destroy(flash, 0.05f);
 
-            /*Vector2 playerPos = pointOfMovement.position;
-            GameObject playerShot = Instantiate(shotFiredCue, playerPos, Quaternion.identity);
-            Destroy(playerShot, 5f);*/
-
             turnManager.ChangeTurns();
+
+            canFire = false;
+
+            if (canFire == false)
+            {
+                StartCoroutine(ResetFiringAbiltity());
+            }
+        }
+    }
+
+    IEnumerator ResetFiringAbiltity()
+    {
+        yield return new WaitForSeconds(17f);
+        canFire = true;
+    }
+
+    void ChoiceTiming()
+    {
+        if (turnManager.isPlayersTurn)
+        {
+            if(choiceTimer > 0)
+            {
+                choiceTimer -= Time.deltaTime;
+            }
+            else if (choiceTimer < 0)
+            {
+                choiceTimer = 0;
+                turnManager.ChangeTurns();
+            }
         }
     }
 
@@ -174,7 +206,6 @@ public class PlayerMovement : MonoBehaviour
     {
         if (other.CompareTag("EnemyBullet"))
         {
-            //Debug.Log("Player hit by bullet!");
             Destroy(other.gameObject);
             enemyIsHit = true;
         }
