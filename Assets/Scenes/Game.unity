@@ -2010,6 +2010,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMovement
   playerIsHit: 0
+  canFire: 1
   pointOfMovement: {fileID: 1930206325}
   bulletPoint: {fileID: 5036076}
   bulletObj: {fileID: 4928549349486969745, guid: 9dcefa0565f77184c8c1400aba65cb7b, type: 3}
